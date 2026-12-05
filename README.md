@@ -263,5 +263,7 @@ See the LICENSE file for full terms.
 
 Planned features and improvements for upcoming releases:
 - [X] FUNDPRICE: Fondo Telemaco
+- [ ] ETPPRICE: Fix XLON
+- [ ] BONDPRICE: Fix XLON
 - [ ] New FFGS website
 - [ ] Status page in FFGS website
