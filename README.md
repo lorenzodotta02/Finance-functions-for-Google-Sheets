@@ -265,6 +265,6 @@ Planned features and improvements for upcoming releases:
 - [X] FUNDPRICE: Fondo Telemaco
 - [x] ETPPRICE: Fix XLON
 - [x] BONDPRICE: Fix XLON
-- [ ] FUNDPRICE: Fix ALLIANZ
+- [X] FUNDPRICE: Fix ALLIANZ
 - [ ] New FFGS website
 - [ ] Status page in FFGS website
