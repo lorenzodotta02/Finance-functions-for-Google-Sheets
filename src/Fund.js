@@ -138,3 +138,54 @@ function extractAllianzPrice(data, subtitle, comparto) {
 
   return price;
 }
+
+function fundPriceByTelemacoCsv(code, csvFilename) {
+  const key = "FUND_" + code;
+
+  try {
+    const url = URL_TELEMACO_CSV_BASE + csvFilename + TELEMACO_CSV_VERSION_PARAM;
+
+    const res = UrlFetchApp.fetch(url, HTTP_OPTIONS);
+
+    if (res.getResponseCode() !== 200)
+      throw new Error(ERR_HTTP + res.getResponseCode());
+
+    const csvText = res.getBlob().getDataAsString(TELEMACO_CSV_ENCODING);
+
+    if (!csvText || !csvText.trim())
+      throw new Error(ERR_TELEMACO_EMPTY_CSV + csvFilename);
+
+    const price = extractTelemacoLatestPrice(csvText, csvFilename);
+
+    savePrice(key, price);
+    return price;
+
+  } catch (e) {
+    Logger.log("FUND ERROR (" + key + "): " + e.message);
+    return loadPrice(key);
+  }
+}
+
+function extractTelemacoLatestPrice(csvText, csvFilename) {
+  const lines = csvText.split(/\r\n|\r|\n/).filter(line => line.trim() !== "");
+
+  if (lines.length < 2)
+    throw new Error(ERR_TELEMACO_ROW_NOT_FOUND + csvFilename);
+
+  const columns = lines[1].split(TELEMACO_CSV_DELIMITER);
+
+  if (columns.length < 2)
+    throw new Error(ERR_TELEMACO_UNEXPECTED_ROW_SHAPE + csvFilename + " (row: " + lines[1] + ")");
+
+  const rawValue = columns[1].trim();
+
+  if (!REGEX_TELEMACO_QUOTE_VALUE.test(rawValue))
+    throw new Error(ERR_INVALID_FUND_PRICE + rawValue);
+
+  const price = parseFloat(rawValue.replace(",", "."));
+
+  if (isNaN(price) || price <= 0)
+    throw new Error(ERR_INVALID_FUND_PRICE + rawValue);
+
+  return price;
+}
