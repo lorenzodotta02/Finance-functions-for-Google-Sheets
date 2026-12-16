@@ -5,7 +5,8 @@
  *                          This is required to ensure that price quotes stay updated
  * @param {"QS0000003562"} code The Fund ISIN, or an ISSUER.FUND:SUBFUND[:VARIANT[:CLASS]]
  *                               code (e.g. "AMUNDI.SECPE:BIL",
- *                               "FONTE.FONTE:CON", "ALLIANZ.INSIE:BIL")
+ *                               "FONTE.FONTE:CON", "ALLIANZ.INSIE:BIL",
+ *                               "TELEMACO.TELEM:GAR")
  * @return {number} Current NAV in the fund's native currency
  * @customfunction
  */
@@ -45,6 +46,10 @@ function FUNDPRICE(date, code) {
 
   if (entry.fonteSlug) {
     return fundPriceByFonteSlug(fundKey, entry.fonteSlug);
+  }
+
+  if (entry.telemacoCsv) {
+    return fundPriceByTelemacoCsv(fundKey, entry.telemacoCsv);
   }
 
   if (entry.allianzComparto) {
