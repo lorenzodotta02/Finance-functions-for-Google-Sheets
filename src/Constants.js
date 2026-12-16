@@ -28,13 +28,7 @@ const EXCHANGE_LSE       = "LONDON STOCK EXCHANGE";
 
 const GETTEX_RIC_SUFFIX = ".GTX";
 
-const URL_LSE = "https://api.londonstockexchange.com/api/gw/lse/instruments/alldata/";
-const KEY_LSE_TIDM      = "tidm";
-const KEY_LSE_LASTPRICE = "lastprice";
-const KEY_LSE_MIDPRICE  = "midPrice";
-const KEY_LSE_LASTCLOSE = "lastclose";
-const KEY_LSE_BID       = "bid";
-const KEY_LSE_OFFER     = "offer";
+const URL_LSE_SEARCH_API = "https://apidata.londonstockexchange.com/search/v1/query";
 
 const JUSTETF_QUOTE_PARAMS = "quote?locale=en&currency=EUR";
 
@@ -71,9 +65,6 @@ const URL_EURONEXT_API = "https://ffgs.lorenzodottagithub.workers.dev/euronext-p
 const URL_BOND = "https://www.borsaitaliana.it/borsa/obbligazioni/mot/obbligazioni-in-euro/scheda/";
 const REGEX_BOND_PRICE = /(\d{2,3},\d{1,3})/;
 const USER_AGENT_BOND = "Mozilla/5.0";
-
-const URL_LSE_BOND_AUTOCOMPLETE = "https://api.londonstockexchange.com/api/gw/lse/search/autocomplete";
-const LSE_BOND_CATEGORY = "BONDS";
 
 // =======================================================================================================
 // Crypto
@@ -115,6 +106,12 @@ const FUND_TABLE = {
     "SECPE:GAR":  { isin: "QS0000013033" },
     "SECPE:PRU":  { isin: "QS0000003560" },
     "SECPE:SVIL": { isin: "QS0000003564" }
+  },
+
+  TELEMACO: {
+    "TELEM:GAR": { isin: null, telemacoCsv: "valori%20quota%20garantito.csv" },
+    "TELEM:PRU": { isin: null, telemacoCsv: "valori%20quota%20prudente.csv" },
+    "TELEM:DIN": { isin: null, telemacoCsv: "valori%20quota%20dinamico.csv" }
   }
 };
 
@@ -135,10 +132,6 @@ const REGEX_FONTE_LATEST_VALUE = /(?:Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno
 const ERR_INVALID_FUND_PRICE = "Invalid Fund price: ";
 const ERR_UNKNOWN_FUND_CODE = "Unknown fund code, not found in FUND_TABLE: ";
 const ERR_FONTE_PRICE_NOT_FOUND = "FONTE quote value not found in page for slug: ";
-
-// =======================================================================================================
-// Fund - ALLIANZ
-// =======================================================================================================
 
 const URL_ALLIANZ_QUOTAZIONI = "https://ffgs.lorenzodottagithub.workers.dev/allianz-fund";
 
@@ -203,3 +196,14 @@ FUND_TABLE.ALLIANZ = {};
 for (const fondoNome in ALLIANZ_FUND_TABLE) {
   Object.assign(FUND_TABLE.ALLIANZ, ALLIANZ_FUND_TABLE[fondoNome].comparti);
 }
+
+const URL_TELEMACO_CSV_BASE = "https://www.fondotelemaco.it/grafici/csv/";
+const TELEMACO_CSV_VERSION_PARAM = "?v=20241009";
+const TELEMACO_CSV_DELIMITER = ";";
+const TELEMACO_CSV_ENCODING = "UTF-8";
+
+const REGEX_TELEMACO_QUOTE_VALUE = /^\d{1,3},\d{2,3}$/;
+
+const ERR_TELEMACO_EMPTY_CSV = "TELEMACO CSV response is empty for slug: ";
+const ERR_TELEMACO_ROW_NOT_FOUND = "TELEMACO could not find a valid data row in CSV for slug: ";
+const ERR_TELEMACO_UNEXPECTED_ROW_SHAPE = "TELEMACO CSV row has unexpected shape for slug: ";
