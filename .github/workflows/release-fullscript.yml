@@ -1,0 +1,38 @@
+name: Build Full Script
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Full Script
+        run: |
+          OUT="Full.Script.${{ github.event.release.tag_name }}.js"
+          FILES=$(find src -name '*.js' | sort)
+
+          if [ -z "$FILES" ]; then
+            echo "Nessun file .js trovato in src/"
+            exit 1
+          fi
+
+          cat build/header.txt > "$OUT"
+          echo "" >> "$OUT"
+
+          for f in $FILES; do
+            echo "// ===== FILE: $(basename "$f") =====" >> "$OUT"
+            cat "$f" >> "$OUT"
+            echo -e "\n" >> "$OUT"
+          done
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Full.Script.*.js
