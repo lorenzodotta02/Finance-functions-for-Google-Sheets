@@ -130,12 +130,13 @@ Returns the latest **NAV (Net Asset Value)** of a fund, expressed in the fund's 
 | `AMUNDI` | SecondaPensione |
 | `FONTE` | Fonte |
 | `ALLIANZ` | Previdenza, Insieme, Orizzonte Previdenza |
+| `TELEMACO` | Fondo Telemaco |
 
 ## **Supported funds (full list)**
 
 Complete list of the funds supported by `FUNDPRICE()`, with the `ISSUER.FUND:SUBFUND[:VARIANT[:CLASS]]` code to use.
 
-> The **ISIN** is accepted as `code` **only for Amundi** funds. For **Fonte** and **Allianz** the ISIN is not supported: use the fund code.
+> The **ISIN** is accepted as `code` **only for Amundi** funds. For **Fonte**, **Allianz** and **Telemaco** the ISIN is not supported: use the fund code.
 
 ### **Amundi SecondaPensione** (`AMUNDI`)
 
@@ -197,6 +198,14 @@ Complete list of the funds supported by `FUNDPRICE()`, with the `ISSUER.FUND:SUB
 | Formula Attiva Classe A | `ALLIANZ.ORIZZ:FORMU:A:CLA` | — |
 | Formula Equilibrata Classe A | `ALLIANZ.ORIZZ:FORMU:E:CLA` | — |
 
+### **Fondo Pensione Telemaco** (`TELEMACO`)
+
+| Line | Code | ISIN |
+| --- | --- | --- |
+| Comparto Garantito | `TELEMACO.TELEM:GAR` | — |
+| Comparto Prudente | `TELEMACO.TELEM:PRU` | — |
+| Comparto Dinamico | `TELEMACO.TELEM:DIN` | — |
+
 ## **`CRYPTOPRICE(date; symbol)`**
 
 Returns the latest cryptocurrency price.
@@ -243,6 +252,7 @@ Returns spot prices for commodities in **EUR per gram**.
 =FUNDPRICE(Utils!$A$1;"AMUNDI.SECPE:BIL")          // NAV of Secondapensione bilanciata via fund code
 =FUNDPRICE(Utils!$A$1;"FONTE.FONTE:CON")           // NAV of Fonte Comparto Conservativo
 =FUNDPRICE(Utils!$A$1;"ALLIANZ.INSIE:BIL")         // NAV of Allianz INSIEME Linea Bilanciata
+=FUNDPRICE(Utils!$A$1;"TELEMACO.TELEM:GAR")        // NAV of Telemaco Comparto Garantito
 
 =CRYPTOPRICE(Utils!$A$1;"BTC")                     // Bitcoin price
 
@@ -262,9 +272,5 @@ See the LICENSE file for full terms.
 # Roadmap
 
 Planned features and improvements for upcoming releases:
-- [X] FUNDPRICE: Fondo Telemaco (2.3.0)
-- [x] ETPPRICE: Fix XLON (2.3.0)
-- [x] BONDPRICE: Fix XLON (2.3.0)
-- [X] FUNDPRICE: Fix ALLIANZ (2.3.0)
 - [ ] New FFGS website
 - [ ] Status page in FFGS website
