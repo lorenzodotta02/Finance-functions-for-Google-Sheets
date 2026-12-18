@@ -273,3 +273,4 @@ See the LICENSE file for full terms.
 
 Planned features and improvements for upcoming releases:
 - [x] JustETF tickers caching in script properties
+- [ ] Gettex sid caching in script properties
