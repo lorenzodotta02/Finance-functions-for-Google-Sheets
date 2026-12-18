@@ -272,5 +272,4 @@ See the LICENSE file for full terms.
 # Roadmap
 
 Planned features and improvements for upcoming releases:
-- [ ] New FFGS website
-- [ ] Status page in FFGS website
+- [x] JustETF tickers caching in script properties
