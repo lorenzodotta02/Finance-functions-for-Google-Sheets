@@ -275,4 +275,5 @@ Planned features and improvements for upcoming releases:
 - [x] JustETF tickers caching in script properties
 - [x] Gettex sid caching in script properties
 - [x] Add a new data source for `CRYPTOPRICE`
-- [ ] FUNDPRICE: Cometa
+- [x] FUNDPRICE: Cometa
+- [ ] ETPPRICE: Historical prices
