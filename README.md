@@ -276,4 +276,4 @@ Planned features and improvements for upcoming releases:
 - [x] Gettex sid caching in script properties
 - [x] Add a new data source for `CRYPTOPRICE`
 - [x] FUNDPRICE: Cometa
-- [ ] ETPPRICE: Historical prices
+- [x] ETPPRICE: Historical prices
