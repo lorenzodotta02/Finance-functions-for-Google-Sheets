@@ -277,3 +277,4 @@ Planned features and improvements for upcoming releases:
 - [x] Add a new data source for `CRYPTOPRICE`
 - [x] FUNDPRICE: Cometa
 - [x] ETPPRICE: Historical prices
+- [ ] BONDPRICE: ~8.3x faster price retrieval from Euronext (server-side, no script update needed)
